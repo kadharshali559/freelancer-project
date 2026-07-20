@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}FreelanceHub - Empowering Freelancers & Clients{% endblock %}
+
+{% block content %}
+<div class="container hero-gradient py-5 my-3 rounded-4 border border-secondary shadow-lg animate-fade-in">
+    <div class="row align-items-center justify-content-between p-4 p-md-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <h1 class="display-3 font-weight-bold text-white mb-3" style="line-height: 1.1; font-weight: 800;">
+                Find the Perfect <span
+                    style="background: linear-gradient(135deg, #818cf8, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Freelance</span>
+                Match
+            </h1>
+            <p class="lead text-secondary mb-4 fs-4">
+                A secure, decentralized-feel portal connecting talented freelancers with visionary clients. Manage bids,
+                track milestones, and secure payments seamlessly.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                {% if not request.session.user_id %}
+                <a href="{% url 'register' %}" class="btn btn-primary-custom btn-lg">
+                    <i class="bi bi-rocket-takeoff me-2"></i> Get Started
+                </a>
+                <a href="{% url 'login' %}" class="btn btn-outline-custom btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i> Find Work
+                </a>
+                {% else %}
+                {% if request.session.user_role == 'Client' %}
+                <a href="{% url 'create_project' %}" class="btn btn-primary-custom btn-lg">
+                    <i class="bi bi-plus-circle me-2"></i> Post a Project
+                </a>
+                <a href="{% url 'client_dashboard' %}" class="btn btn-outline-custom btn-lg">
+                    <i class="bi bi-speedometer2 me-2"></i> View Dashboard
+                </a>
+                {% else %}
+
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-5 text-center">
+            <div
+                class="glass-panel p-5 d-inline-block border border-secondary shadow-lg rounded-4 position-relative overflow-hidden">
+                <div class="position-absolute top-0 start-0 w-100 h-100"
+                    style="background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(6,182,212,0.05)); z-index: -1;">
+                </div>
+                <div class="fs-1 text-primary mb-3"><i class="bi bi-shield-lock-fill"
+                        style="filter: drop-shadow(0 0 10px rgba(99,102,241,0.5));"></i></div>
+                <h3 class="text-white mb-2 font-weight-bold">Milestone Protection</h3>
+                <p class="text-secondary mb-4">Payments are securely held and released only when milestones are
+                    completed and approved.</p>
+                <hr class="border-secondary my-4">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="h3 font-weight-bold text-white mb-0">100%</div>
+                        <small class="text-secondary">Secure Payments</small>
+                    </div>
+                    <div class="col-6">
+                        <div class="h3 font-weight-bold text-white mb-0">No Gas</div>
+                        <small class="text-secondary">Fee Free Dev</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 font-weight-bold text-white">How FreelanceHub Works</h2>
+        <p class="text-secondary lead">A structured 3-step pipeline for seamless project delivery</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Feature 1 -->
+        <div class="col-md-4">
+            <div class="glass-card p-4 h-100">
+                <div class="fs-1 text-primary mb-3"><i class="bi bi-file-earmark-plus"></i></div>
+                <h4 class="text-white mb-3">1. Post or Find Projects</h4>
+                <p class="text-secondary mb-0">Clients post project details, requirements, and budgets. Freelancers
+                    browse listings and submit detailed proposals with bidding values.</p>
+            </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="col-md-4">
+            <div class="glass-card p-4 h-100">
+                <div class="fs-1 text-secondary mb-3"><i class="bi bi-clock-history"></i></div>
+                <h4 class="text-white mb-3">2. Track with Milestones</h4>
+                <p class="text-secondary mb-0">Split the work into manageable phases. Update progress live on
+                    dashboards, submit deliverables, and request reviews per milestone.</p>
+            </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="col-md-4">
+            <div class="glass-card p-4 h-100">
+                <div class="fs-1 text-success mb-3"><i class="bi bi-credit-card-2-back-fill"></i></div>
+                <h4 class="text-white mb-3">3. Secure Payments</h4>
+                <p class="text-secondary mb-0">Once milestones are checked and approved by the Client, payments are
+                    immediately marked as completed, ensuring prompt payouts.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

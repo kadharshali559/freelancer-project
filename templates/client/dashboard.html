@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Client Dashboard - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container animate-fade-in">
+    <div class="row mb-4 align-items-center justify-content-between">
+        <div class="col-md-6">
+            <h1 class="text-white font-weight-bold mb-1">Client Dashboard</h1>
+            <p class="text-secondary mb-0">Overview of your posted projects, active contracts, and payments.</p>
+        </div>
+        <div class="col-md-auto mt-3 mt-md-0">
+            <a href="{% url 'create_project' %}" class="btn btn-primary-custom">
+                <i class="bi bi-plus-circle me-2"></i> Post New Project
+            </a>
+        </div>
+    </div>
+
+    <!-- Stat Metrics Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="text-secondary font-weight-bold">Total Posted</div>
+                <div class="metric-value">{{ total_projects }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="text-info font-weight-bold">Active Contracts</div>
+                <div class="metric-value">{{ active_projects }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="text-success font-weight-bold">Completed Projects</div>
+                <div class="metric-value">{{ completed_projects }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="text-warning font-weight-bold">Pending Payments</div>
+                <div class="metric-value">₹{{ pending_payments }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Status / Projects Table -->
+    <div class="glass-panel p-4 border border-secondary shadow-lg mb-4">
+        <h3 class="text-white mb-4">Recent Projects</h3>
+        {% if projects %}
+            <div class="table-responsive">
+                <table class="table table-custom align-middle">
+                    <thead>
+                        <tr>
+                            <th>Project Title</th>
+                            <th>Budget</th>
+                            <th>Deadline</th>
+                            <th>Bids Received</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for project in projects %}
+                            <tr>
+                                <td class="fw-bold text-white">{{ project.title }}</td>
+                                <td>₹{{ project.budget }}</td>
+                                <td>{{ project.deadline }}</td>
+                                <td>
+                                    <span class="badge bg-secondary rounded-pill px-3">{{ project.bid_count }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge badge-custom {% if project.status == 'Pending' %}badge-pending{% elif project.status == 'Active' %}badge-active{% else %}badge-completed{% endif %}">
+                                        {{ project.status }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    {% if project.status == 'Pending' %}
+                                        <a href="{% url 'view_bids' project.id %}" class="btn btn-outline-custom btn-sm me-2">
+                                            <i class="bi bi-eye me-1"></i> View Bids
+                                        </a>
+                                    {% elif project.status == 'Active' or project.status == 'Completed' %}
+                                        <a href="{% url 'client_projects' %}" class="btn btn-primary-custom btn-sm">
+                                            <i class="bi bi-sliders me-1"></i> Manage Milestones
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <div class="fs-1 text-secondary mb-3"><i class="bi bi-briefcase"></i></div>
+                <h5 class="text-white">No projects posted yet</h5>
+                <p class="text-secondary mb-4">Post your first project requirements to get bids from top freelancers.</p>
+                <a href="{% url 'create_project' %}" class="btn btn-primary-custom">Post a Project Now</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

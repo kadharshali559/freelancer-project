@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container py-5 animate-fade-in">
+    <div class="row g-4 justify-content-between">
+        <div class="col-lg-5 mb-4">
+            <h1 class="display-4 text-white font-weight-bold mb-4">Get In Touch</h1>
+            <p class="text-secondary lead">Have questions, feedback, or need support with FreelanceHub? Our support team is here to assist you.</p>
+            
+            <div class="mt-5">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="fs-4 text-primary"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div>
+                        <h6 class="text-white mb-0">Address</h6>
+                        <span class="text-secondary">MCA Department, University Campus, India</span>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="fs-4 text-secondary"><i class="bi bi-telephone-fill"></i></div>
+                    <div>
+                        <h6 class="text-white mb-0">Phone Number</h6>
+                        <span class="text-secondary">+91 98765 43210</span>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <div class="fs-4 text-success"><i class="bi bi-envelope-check-fill"></i></div>
+                    <div>
+                        <h6 class="text-white mb-0">Email Support</h6>
+                        <span class="text-secondary">support@freelancehub.local</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="glass-panel p-4 p-md-5 border border-secondary shadow-lg">
+                <h3 class="text-white mb-4">Send us a Message</h3>
+                <form action="{% url 'contact' %}" method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label form-label-custom">Full Name</label>
+                        <input type="text" class="form-control form-control-custom" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label form-label-custom">Email Address</label>
+                        <input type="email" class="form-control form-control-custom" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label form-label-custom">Subject</label>
+                        <input type="text" class="form-control form-control-custom" id="subject" name="subject" required placeholder="Feedback / Inquiry">
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="form-label form-label-custom">Your Message</label>
+                        <textarea class="form-control form-control-custom" id="message" name="message" rows="4" required placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom w-100">
+                        <i class="bi bi-send-fill me-2"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

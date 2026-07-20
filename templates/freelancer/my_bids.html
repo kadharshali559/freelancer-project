@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}My Bids - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container animate-fade-in">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{% url 'freelancer_dashboard' %}" class="btn btn-outline-custom btn-sm">
+            <i class="bi bi-arrow-left"></i> Dashboard
+        </a>
+        <div>
+            <h1 class="text-white font-weight-bold mb-1">My Submitted Bids</h1>
+            <p class="text-secondary mb-0">Track responses to your project proposals.</p>
+        </div>
+    </div>
+
+    <div class="glass-panel p-4 border border-secondary shadow-lg">
+        {% if bids %}
+            <div class="table-responsive">
+                <table class="table table-custom align-middle">
+                    <thead>
+                        <tr>
+                            <th>Project Title</th>
+                            <th>Client Name</th>
+                            <th>Bidding Value</th>
+                            <th>Your Proposal</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for bid in bids %}
+                            <tr>
+                                <td class="fw-bold text-white">{{ bid.project_title }}</td>
+                                <td>{{ bid.client_name }}</td>
+                                <td>₹{{ bid.amount }}</td>
+                                <td class="text-secondary" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                    {{ bid.proposal }}
+                                </td>
+                                <td>
+                                    <span class="badge badge-custom {% if bid.status == 'Pending' %}badge-pending{% elif bid.status == 'Accepted' %}badge-completed{% else %}badge-released{% endif %}">
+                                        {{ bid.status }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    {% if bid.status == 'Pending' %}
+                                        <form action="{% url 'withdraw_bid' bid.id %}" method="POST" class="d-inline">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                <i class="bi bi-trash me-1"></i> Withdraw Bid
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <span class="text-secondary small">Locked</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <div class="fs-1 text-secondary mb-3"><i class="bi bi-send-exclamation"></i></div>
+                <h5 class="text-white">No bids placed yet</h5>
+                <p class="text-secondary mb-4">You haven't submitted any bids. Visit the listings page to find projects.</p>
+                <a href="{% url 'browse_projects' %}" class="btn btn-primary-custom">Find Projects</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

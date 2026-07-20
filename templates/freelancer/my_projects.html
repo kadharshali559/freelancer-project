@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}My Active Contracts - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container animate-fade-in">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{% url 'freelancer_dashboard' %}" class="btn btn-outline-custom btn-sm">
+            <i class="bi bi-arrow-left"></i> Dashboard
+        </a>
+        <div>
+            <h1 class="text-white font-weight-bold mb-1">My Active Contracts</h1>
+            <p class="text-secondary mb-0">Track project progress, submit deliverables, and claim milestones.</p>
+        </div>
+    </div>
+
+    {% if projects_data %}
+        {% for data in projects_data %}
+            <div class="glass-panel p-4 border border-secondary mb-4 shadow-sm">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-md-8">
+                        <h4 class="text-white font-weight-bold mb-2">{{ data.project.title }}</h4>
+                        <p class="text-secondary mb-2" style="font-size: 0.95rem;">{{ data.project.description }}</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <span class="text-secondary"><i class="bi bi-wallet2 me-1"></i> Budget: <strong>₹{{ data.project.budget }}</strong></span>
+                            <span class="text-secondary"><i class="bi bi-calendar-event me-1"></i> Deadline: <strong>{{ data.project.deadline }}</strong></span>
+                            <span class="text-info"><i class="bi bi-person-badge-fill me-1"></i> Client: <strong>{{ data.project.client_name }}</strong></span>
+                        </div>
+                    </div>
+                    <div class="col-md-auto text-md-end mt-3 mt-md-0">
+                        <span class="badge badge-custom {% if data.project.status == 'Active' %}badge-active{% else %}badge-completed{% endif %} fs-6 px-3">
+                            {{ data.project.status }}
+                        </span>
+                    </div>
+                </div>
+
+                <hr class="border-secondary my-4">
+
+                <!-- Milestone Tracking -->
+                <div class="row">
+                    <div class="col-lg-12">
+                        <h5 class="text-white mb-3"><i class="bi bi-signpost-split-fill text-primary me-2"></i> Project Milestones</h5>
+                        
+                        {% if data.milestones %}
+                            <div class="list-group list-group-flush border border-secondary rounded-3 overflow-hidden">
+                                {% for milestone in data.milestones %}
+                                    <div class="list-group-item bg-transparent text-white border-secondary p-3 d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="mb-1 text-white font-weight-bold">{{ milestone.title }}</h6>
+                                            <span class="text-secondary me-3">Amount: ₹{{ milestone.amount }}</span>
+                                            <span class="badge badge-custom {% if milestone.status == 'Pending' %}badge-pending{% elif milestone.status == 'Completed' %}badge-success{% else %}badge-completed{% endif %} me-2">
+                                                {{ milestone.status }}
+                                            </span>
+                                            <span class="badge bg-dark border border-secondary text-secondary">
+                                                Payment: {{ milestone.payment_status }}
+                                            </span>
+                                        </div>
+                                        <div>
+                                            {% if milestone.status == 'Pending' %}
+                                                <form action="{% url 'complete_milestone' milestone.id %}" method="POST">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="btn btn-primary-custom btn-sm font-weight-bold px-3">
+                                                        <i class="bi bi-check2-circle me-1"></i> Mark as Completed
+                                                    </button>
+                                                </form>
+                                            {% elif milestone.status == 'Completed' and milestone.payment_status == 'Pending' %}
+                                                <span class="text-warning small"><i class="bi bi-clock-history me-1"></i> Waiting for Client Payout</span>
+                                            {% elif milestone.payment_status == 'Released' or milestone.payment_status == 'Completed' %}
+                                                <span class="text-success small"><i class="bi bi-patch-check-fill me-1"></i> Payout Released</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="alert alert-warning bg-transparent border border-warning text-warning mb-0">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i> Client has not created any milestones for this project yet. Please contact the Client to setup work milestones.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="glass-panel p-5 border border-secondary text-center">
+            <div class="fs-1 text-secondary mb-3"><i class="bi bi-briefcase"></i></div>
+            <h5 class="text-white">No active contracts yet</h5>
+            <p class="text-secondary mb-4">You don't have any active project contracts. Submit bids on the search page to secure projects.</p>
+            <a href="{% url 'browse_projects' %}" class="btn btn-primary-custom">Browse Available Projects</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

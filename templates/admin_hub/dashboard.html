@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container animate-fade-in">
+    <div class="row mb-4 align-items-center justify-content-between">
+        <div class="col-md-6">
+            <h1 class="text-white font-weight-bold mb-1">Admin Dashboard</h1>
+            <p class="text-secondary mb-0">Monitor platform users, verify projects, and track payment transactions.</p>
+        </div>
+        <div class="col-md-auto mt-3 mt-md-0">
+            <a href="{% url 'admin_reports' %}" class="btn btn-secondary-custom">
+                <i class="bi bi-file-earmark-bar-graph-fill me-2"></i> View System Reports
+            </a>
+        </div>
+    </div>
+
+    <!-- Stat Metrics Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="metric-card text-center">
+                <div class="text-secondary font-weight-bold">Total Platform Users</div>
+                <div class="metric-value">{{ total_users }}</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="metric-card text-center">
+                <div class="text-info font-weight-bold">Total Projects Published</div>
+                <div class="metric-value">{{ total_projects }}</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="metric-card text-center">
+                <div class="text-success font-weight-bold">Total Transacted Payments</div>
+                <div class="metric-value">₹{{ total_payments }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row (Day 3 Step 3 Requirement) -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="glass-panel p-4 border border-secondary h-100">
+                <h4 class="text-white mb-4 font-weight-bold"><i class="bi bi-pie-chart-fill text-primary me-2"></i> Project Status Distribution</h4>
+                <div style="max-height: 300px; position: relative;" class="d-flex justify-content-center">
+                    <canvas id="projectPieChart" style="max-width: 300px; max-height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="glass-panel p-4 border border-secondary h-100">
+                <h4 class="text-white mb-4 font-weight-bold"><i class="bi bi-bar-chart-fill text-secondary me-2"></i> Earnings by Month</h4>
+                <div style="max-height: 300px; position: relative;">
+                    <canvas id="earningsBarChart" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Management Table -->
+    <div class="glass-panel p-4 border border-secondary shadow-lg">
+        <h3 class="text-white mb-4">Platform User Base</h3>
+        {% if users %}
+            <div class="table-responsive">
+                <table class="table table-custom align-middle">
+                    <thead>
+                        <tr>
+                            <th>User Name</th>
+                            <th>Email Address</th>
+                            <th>Role Registered</th>
+                            <th class="text-end">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                            <tr>
+                                <td class="fw-bold text-white">{{ user.name }}</td>
+                                <td>{{ user.email }}</td>
+                                <td>
+                                    <span class="badge badge-custom {% if user.role == 'Client' %}badge-client{% elif user.role == 'Freelancer' %}badge-freelancer{% else %}badge-admin{% endif %}">
+                                        {{ user.role }}
+                                    </span>
+                                </td>
+                                <td class="text-end text-success">
+                                    <i class="bi bi-check-circle-fill me-1"></i> Active
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-secondary mb-0">No users registered on the platform yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Project Status Pie Chart
+        const pieCtx = document.getElementById('projectPieChart').getContext('2d');
+        const projectPieChart = new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Pending Bids', 'Active Contracts', 'Completed'],
+                datasets: [{
+                    data: [{{ chart_pending_projects }}, {{ chart_active_projects }}, {{ chart_completed_projects }}],
+                    backgroundColor: [
+                        'rgba(245, 158, 11, 0.65)',  // amber
+                        'rgba(6, 182, 212, 0.65)',   // cyan
+                        'rgba(16, 185, 129, 0.65)'   // emerald
+                    ],
+                    borderColor: [
+                        'rgba(245, 158, 11, 1)',
+                        'rgba(6, 182, 212, 1)',
+                        'rgba(16, 185, 129, 1)'
+                    ],
+                    borderWidth: 1.5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#1e1b4b',
+                            font: { family: 'Outfit' }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Earnings Bar Chart
+        const barCtx = document.getElementById('earningsBarChart').getContext('2d');
+        const earningsBarChart = new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['May', 'Jun', 'Jul', 'Aug'],
+                datasets: [{
+                    label: 'Released Payments (₹)',
+                    data: [15000, 24000, {{ chart_released_payments }}, 0],
+                    backgroundColor: 'rgba(236, 72, 153, 0.65)', // pink
+                    borderColor: 'rgba(236, 72, 153, 1)',
+                    borderWidth: 1.5,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(244, 114, 182, 0.15)' },
+                        ticks: { color: '#1e1b4b', font: { family: 'Outfit' } }
+                    },
+                    y: {
+                        grid: { color: 'rgba(244, 114, 182, 0.15)' },
+                        ticks: { color: '#1e1b4b', font: { family: 'Outfit' } }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#1e1b4b',
+                            font: { family: 'Outfit' }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

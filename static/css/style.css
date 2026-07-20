@@ -1,0 +1,363 @@
+/* FreelanceHub Custom Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #ec4899;           /* Modern Pink (Tailwind pink-500) */
+    --primary-hover: #db2777;     /* Deep Pink (Tailwind pink-600) */
+    --secondary: #f472b6;         /* Light Pink (Tailwind pink-400) */
+    --secondary-hover: #ec4899;   /* Hover to Primary */
+    --accent: #d946ef;            /* Fuchsia */
+    --background: #fce7f3;        /* Distinct light pink background */
+    --surface: rgba(255, 255, 255, 0.7);  /* Clean frosted glass with light opacity */
+    --surface-hover: rgba(255, 255, 255, 0.85);
+    --text-primary: #1e1b4b;       /* Deep Navy-indigo for superb contrast and readability */
+    --text-secondary: #5c596e;     /* Slate-rose grey for subheadings */
+    --border: rgba(244, 114, 182, 0.25); /* Subtle pink-translucent border */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --font-sans: 'Outfit', sans-serif;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --shadow-sm: 0 1px 3px rgba(236, 72, 153, 0.05), 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 8px 20px -4px rgba(244, 114, 182, 0.15), 0 4px 6px -2px rgba(244, 114, 182, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(244, 114, 182, 0.15), 0 10px 10px -5px rgba(244, 114, 182, 0.1);
+    --shadow-glow: 0 0 25px rgba(236, 72, 153, 0.2);
+}
+
+body {
+    background-color: var(--background) !important;
+    background-image: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+    background: var(--surface) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    transition: all var(--transition-normal) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px) !important;
+    border-color: var(--primary) !important;
+    box-shadow: var(--shadow-glow) !important;
+    background: var(--surface-hover) !important;
+}
+
+/* Navigation bar */
+.navbar-custom {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 0.8rem 1.5rem !important;
+    box-shadow: 0 4px 30px rgba(244, 114, 182, 0.05) !important;
+}
+
+.navbar-brand-custom {
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-link-custom {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    transition: var(--transition-fast);
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+    color: var(--primary) !important;
+    background: rgba(236, 72, 153, 0.08) !important;
+}
+
+/* Buttons styling */
+.btn-primary-custom {
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover)) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+    transition: all var(--transition-fast);
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45);
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary)) !important;
+}
+
+.btn-secondary-custom {
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-hover)) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+    transition: all var(--transition-fast);
+    box-shadow: 0 4px 12px rgba(244, 114, 182, 0.3);
+}
+
+.btn-secondary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 114, 182, 0.45);
+}
+
+.btn-outline-custom {
+    background: transparent !important;
+    border: 2px solid var(--border) !important;
+    color: var(--primary) !important;
+    font-weight: 600;
+    padding: 0.5rem 1.4rem;
+    border-radius: 10px;
+    transition: all var(--transition-fast);
+}
+
+.btn-outline-custom:hover {
+    background: rgba(236, 72, 153, 0.06) !important;
+    border-color: var(--primary) !important;
+    color: var(--primary-hover) !important;
+}
+
+/* Forms styling */
+.form-control-custom {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    transition: var(--transition-fast);
+}
+
+.form-control-custom:focus {
+    background-color: #ffffff !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15) !important;
+    outline: none;
+}
+
+.form-label-custom {
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+/* Badges */
+.badge-custom {
+    padding: 0.5em 0.8em;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.badge-client {
+    background-color: rgba(236, 72, 153, 0.12) !important;
+    color: var(--primary-hover) !important;
+}
+
+.badge-freelancer {
+    background-color: rgba(217, 70, 239, 0.12) !important;
+    color: #c026d3 !important;
+}
+
+.badge-admin {
+    background-color: rgba(139, 92, 246, 0.12) !important;
+    color: #7c3aed !important;
+}
+
+.badge-pending {
+    background-color: rgba(245, 158, 11, 0.15) !important;
+    color: #d97706 !important;
+}
+
+.badge-active {
+    background-color: rgba(6, 182, 212, 0.15) !important;
+    color: #0891b2 !important;
+}
+
+.badge-completed {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #059669 !important;
+}
+
+.badge-released {
+    background-color: rgba(236, 72, 153, 0.15) !important;
+    color: var(--primary) !important;
+}
+
+/* Dashboard metrics */
+.metric-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid var(--border) !important;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+}
+
+.metric-card:hover {
+    border-color: var(--primary) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+.metric-value {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-top: 0.5rem;
+    background: linear-gradient(135deg, var(--text-primary), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Custom Table */
+.table-custom {
+    color: var(--text-primary) !important;
+}
+
+.table-custom th {
+    background-color: rgba(244, 114, 182, 0.1) !important;
+    color: var(--text-primary) !important;
+    border-bottom: 2px solid var(--border) !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 1rem !important;
+}
+
+.table-custom td {
+    background-color: transparent !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 1rem !important;
+    vertical-align: middle;
+}
+
+.table-custom tr:hover td {
+    background-color: rgba(244, 114, 182, 0.05) !important;
+}
+
+/* Hero Section */
+.hero-gradient {
+    background: radial-gradient(circle at top right, rgba(236, 72, 153, 0.12), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(244, 114, 182, 0.08), transparent 45%) !important;
+}
+
+footer {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-top: 1px solid var(--border) !important;
+    margin-top: auto;
+}
+
+/* Bootstrap Theme Override Helpers for Light Theme Adaptability */
+.text-white {
+    color: var(--text-primary) !important;
+}
+
+.text-light {
+    color: var(--text-secondary) !important;
+}
+
+.btn-close-white {
+    filter: brightness(0.2) contrast(1.5) !important; /* Converts the white cross to a readable dark gray cross */
+}
+
+/* Additional specific overrides */
+.card-header {
+    background-color: rgba(244, 114, 182, 0.05) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.card {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
+.list-group-item {
+    background-color: transparent !important;
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Lingering Dark Theme Override Helpers */
+.bg-dark {
+    background-color: var(--background) !important;
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
+.bg-secondary {
+    background-color: var(--secondary) !important;
+    color: white !important;
+}
+
+.border-secondary {
+    border-color: var(--border) !important;
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}

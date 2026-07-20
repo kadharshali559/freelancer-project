@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container py-5 animate-fade-in">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="glass-panel p-4 p-md-5 border border-secondary shadow-lg">
+                <div class="text-center mb-4">
+                    <div class="fs-1 text-primary mb-2"><i class="bi bi-shield-lock"></i></div>
+                    <h2 class="text-white font-weight-bold">Welcome Back</h2>
+                    <p class="text-secondary">Login to manage your projects and bids</p>
+                </div>
+                
+                <form action="{% url 'login' %}" method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="email" class="form-label form-label-custom">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-secondary text-secondary"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control form-control-custom border-start-0" id="email" name="email" required placeholder="name@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label form-label-custom">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-secondary text-secondary"><i class="bi bi-key"></i></span>
+                            <input type="password" class="form-control form-control-custom border-start-0" id="password" name="password" required placeholder="••••••••">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary-custom w-100 mb-3">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Sign In
+                    </button>
+                    
+                    <div class="text-center text-secondary">
+                        Don't have an account? <a href="{% url 'register' %}" class="text-primary text-decoration-none">Register Here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

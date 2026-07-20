@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Register Account - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container py-5 animate-fade-in">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="glass-panel p-4 p-md-5 border border-secondary shadow-lg">
+                <div class="text-center mb-4">
+                    <div class="fs-1 text-secondary mb-2"><i class="bi bi-person-plus"></i></div>
+                    <h2 class="text-white font-weight-bold">Create Account</h2>
+                    <p class="text-secondary">Join FreelanceHub and start collaborating today</p>
+                </div>
+                
+                <form action="{% url 'register' %}" method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="name" class="form-label form-label-custom">Full Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-secondary text-secondary"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control form-control-custom border-start-0" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label form-label-custom">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-secondary text-secondary"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control form-control-custom border-start-0" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="role" class="form-label form-label-custom">Account Role</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-secondary text-secondary"><i class="bi bi-people"></i></span>
+                            <select class="form-select form-control-custom border-start-0" id="role" name="role" required>
+                                <option value="" disabled selected>Select Your Role</option>
+                                <option value="Client">Client (Hire Talents & Create Projects)</option>
+                                <option value="Freelancer">Freelancer (Bid & Work on Projects)</option>
+                                <option value="Admin">Admin (Manage Platform & Payments)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label form-label-custom">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-secondary text-secondary"><i class="bi bi-key"></i></span>
+                                <input type="password" class="form-control form-control-custom border-start-0" id="password" name="password" required placeholder="••••••••">
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="confirm_password" class="form-label form-label-custom">Confirm Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-secondary text-secondary"><i class="bi bi-key"></i></span>
+                                <input type="password" class="form-control form-control-custom border-start-0" id="confirm_password" name="confirm_password" required placeholder="••••••••">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-secondary-custom w-100 mb-3">
+                        <i class="bi bi-person-plus-fill me-2"></i> Register Account
+                    </button>
+                    
+                    <div class="text-center text-secondary">
+                        Already have an account? <a href="{% url 'login' %}" class="text-primary text-decoration-none">Sign In Here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

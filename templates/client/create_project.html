@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Post New Project - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container py-5 animate-fade-in">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-8">
+            <div class="glass-panel p-4 p-md-5 border border-secondary shadow-lg">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <a href="{% url 'client_dashboard' %}" class="btn btn-outline-custom btn-sm">
+                        <i class="bi bi-arrow-left"></i> Back
+                    </a>
+                    <h2 class="text-white font-weight-bold mb-0">Post a New Project</h2>
+                </div>
+                <hr class="border-secondary mb-4">
+                
+                <form action="{% url 'create_project' %}" method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="title" class="form-label form-label-custom">Project Title</label>
+                        <input type="text" class="form-control form-control-custom" id="title" name="title" required placeholder="e.g. Develop a Django e-commerce platform">
+                        <small class="text-secondary">Keep it short, clear, and descriptive.</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label form-label-custom">Project Description</label>
+                        <textarea class="form-control form-control-custom" id="description" name="description" rows="5" required placeholder="Provide a detailed overview of the project deliverables, specifications, and scope..."></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="budget" class="form-label form-label-custom">Project Budget (₹)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-secondary text-secondary">₹</span>
+                                <input type="number" class="form-control form-control-custom border-start-0" id="budget" name="budget" required min="1000" placeholder="15000">
+                            </div>
+                            <small class="text-secondary">Minimum budget of ₹1000.</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="deadline" class="form-label form-label-custom">Deadline Date</label>
+                            <input type="date" class="form-control form-control-custom" id="deadline" name="deadline" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="skills" class="form-label form-label-custom">Required Skills</label>
+                        <input type="text" class="form-control form-control-custom" id="skills" name="skills" required placeholder="e.g. Django, MongoDB, Python, Bootstrap">
+                        <small class="text-secondary">Separate skills with commas.</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary-custom w-100 py-2">
+                        <i class="bi bi-cloud-upload-fill me-2"></i> Publish Project
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}System Reports - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container animate-fade-in">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-custom btn-sm">
+            <i class="bi bi-arrow-left"></i> Dashboard
+        </a>
+        <div>
+            <h1 class="text-white font-weight-bold mb-1">System Audit Reports</h1>
+            <p class="text-secondary mb-0">Full audit trail of all transactions and payments executed on FreelanceHub.</p>
+        </div>
+    </div>
+
+    <!-- Payment Transaction Log -->
+    <div class="glass-panel p-4 border border-secondary shadow-lg">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h3 class="text-white mb-0">Released Payments Ledger</h3>
+            <button onclick="window.print();" class="btn btn-outline-custom btn-sm">
+                <i class="bi bi-printer-fill me-1"></i> Print Report
+            </button>
+        </div>
+
+        {% if payments %}
+            <div class="table-responsive">
+                <table class="table table-custom align-middle">
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Milestone Title</th>
+                            <th>Amount (INR)</th>
+                            <th>Payment Date</th>
+                            <th>Transaction Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for payment in payments %}
+                            <tr>
+                                <td class="font-monospace text-secondary" style="font-size: 0.85rem;">{{ payment.id }}</td>
+                                <td class="text-white font-weight-bold">{{ payment.milestone_title }}</td>
+                                <td class="text-success fw-bold">₹{{ payment.amount }}</td>
+                                <td>{{ payment.date }}</td>
+                                <td>
+                                    <span class="badge badge-custom badge-completed">
+                                        {{ payment.payment_status }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5 text-secondary">
+                <i class="bi bi-receipt-cutoff fs-1 mb-3"></i>
+                <h5 class="text-white">No payment transactions recorded yet</h5>
+                <p class="mb-0">Release milestone payments from the Client portal to log payment audits.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

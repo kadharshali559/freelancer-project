@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Projects - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container animate-fade-in">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{% url 'client_dashboard' %}" class="btn btn-outline-custom btn-sm">
+            <i class="bi bi-arrow-left"></i> Dashboard
+        </a>
+        <div>
+            <h1 class="text-white font-weight-bold mb-1">My Projects & Milestones</h1>
+            <p class="text-secondary mb-0">Track project milestones, submissions, and issue payments.</p>
+        </div>
+    </div>
+
+    {% if projects_data %}
+        {% for data in projects_data %}
+            <div class="glass-panel p-4 border border-secondary mb-4 shadow-sm">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-md-8">
+                        <h4 class="text-white font-weight-bold mb-2">{{ data.project.title }}</h4>
+                        <p class="text-secondary mb-2" style="font-size: 0.95rem;">{{ data.project.description }}</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <span class="text-secondary"><i class="bi bi-wallet2 me-1"></i> Budget: <strong>₹{{ data.project.budget }}</strong></span>
+                            <span class="text-secondary"><i class="bi bi-calendar-event me-1"></i> Deadline: <strong>{{ data.project.deadline }}</strong></span>
+                            {% if data.project.freelancer_name %}
+                                <span class="text-info"><i class="bi bi-person-badge-fill me-1"></i> Freelancer: <strong>{{ data.project.freelancer_name }}</strong></span>
+                            {% else %}
+                                <span class="text-warning"><i class="bi bi-info-circle me-1"></i> Status: <strong>Waiting for Freelancer</strong></span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-auto text-md-end mt-3 mt-md-0">
+                        <span class="badge badge-custom {% if data.project.status == 'Pending' %}badge-pending{% elif data.project.status == 'Active' %}badge-active{% else %}badge-completed{% endif %} fs-6 px-3">
+                            {{ data.project.status }}
+                        </span>
+                    </div>
+                </div>
+
+                <hr class="border-secondary my-4">
+
+                <!-- Milestone Section -->
+                {% if data.project.status == 'Active' or data.project.status == 'Completed' %}
+                    <div class="row">
+                        <div class="col-lg-7">
+                            <h5 class="text-white mb-3 d-flex align-items-center justify-content-between">
+                                <span><i class="bi bi-signpost-split-fill text-primary me-2"></i> Milestones</span>
+                                <span class="text-secondary font-monospace" style="font-size: 0.85rem;">Progress: {{ data.completed_milestones_count }}/{{ data.total_milestones_count }}</span>
+                            </h5>
+
+                            {% if data.milestones %}
+                                <div class="list-group list-group-flush border border-secondary rounded-3 overflow-hidden">
+                                    {% for milestone in data.milestones %}
+                                        <div class="list-group-item bg-transparent text-white border-secondary p-3 d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <h6 class="mb-1 text-white font-weight-bold">{{ milestone.title }}</h6>
+                                                <span class="text-secondary me-3">Amount: ₹{{ milestone.amount }}</span>
+                                                <span class="badge badge-custom {% if milestone.status == 'Pending' %}badge-pending{% elif milestone.status == 'Completed' %}badge-success{% else %}badge-completed{% endif %}">
+                                                    {{ milestone.status }}
+                                                </span>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <!-- If milestone is completed by freelancer but payment is pending -->
+                                                {% if milestone.status == 'Completed' and milestone.payment_status == 'Pending' %}
+                                                    <form action="{% url 'release_payment' milestone.id %}" method="POST">
+                                                        {% csrf_token %}
+                                                        <button type="submit" class="btn btn-success btn-sm font-weight-bold px-3">
+                                                            <i class="bi bi-wallet2 me-1"></i> Release Payment
+                                                        </button>
+                                                    </form>
+                                                {% elif milestone.payment_status == 'Released' or milestone.payment_status == 'Completed' %}
+                                                    <span class="text-success"><i class="bi bi-patch-check-fill me-1"></i> Paid</span>
+                                                {% else %}
+                                                    <span class="text-secondary" style="font-size: 0.85rem;">Waiting for Freelancer Work</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <p class="text-secondary">No milestones created yet.</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Add Milestone Form (Only if project is active/not completed) -->
+                        <div class="col-lg-5 mt-4 mt-lg-0">
+                            {% if data.project.status == 'Active' %}
+                                <div class="glass-card p-4 border border-secondary">
+                                    <h5 class="text-white mb-3"><i class="bi bi-plus-circle-fill text-secondary me-2"></i> Create Milestone</h5>
+                                    <form action="{% url 'create_milestone' data.project.id %}" method="POST">
+                                        {% csrf_token %}
+                                        <div class="mb-3">
+                                            <label for="milestone_title_{{ data.project.id }}" class="form-label form-label-custom">Milestone Title</label>
+                                            <input type="text" class="form-control form-control-custom" id="milestone_title_{{ data.project.id }}" name="title" required placeholder="e.g. Design Wireframes">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="milestone_amount_{{ data.project.id }}" class="form-label form-label-custom">Milestone Value (₹)</label>
+                                            <input type="number" class="form-control form-control-custom" id="milestone_amount_{{ data.project.id }}" name="amount" required max="{{ data.remaining_budget }}" placeholder="Value <= ₹{{ data.remaining_budget }}">
+                                            <small class="text-secondary">Max remaining budget: ₹{{ data.remaining_budget }}</small>
+                                        </div>
+                                        <button type="submit" class="btn btn-secondary-custom w-100" {% if data.remaining_budget <= 0 %}disabled{% endif %}>
+                                            Create Milestone
+                                        </button>
+                                    </form>
+                                </div>
+                            {% else %}
+                                <div class="glass-card p-4 border border-success text-center">
+                                    <span class="fs-1 text-success"><i class="bi bi-patch-check"></i></span>
+                                    <h5 class="text-white mt-2">Project Completed</h5>
+                                    <p class="text-secondary mb-0">All milestones have been completed and payments released successfully.</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info bg-transparent border border-secondary text-secondary mb-0">
+                        <i class="bi bi-info-circle-fill me-2 text-info"></i> Bids are currently open for this project. Once you assign a freelancer, milestone and payment options will become available.
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="glass-panel p-5 border border-secondary text-center">
+            <div class="fs-1 text-secondary mb-3"><i class="bi bi-briefcase"></i></div>
+            <h5 class="text-white">No active or posted projects yet</h5>
+            <p class="text-secondary mb-4">Post projects and assign freelancers to get started with milestone management.</p>
+            <a href="{% url 'create_project' %}" class="btn btn-primary-custom">Post a Project</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

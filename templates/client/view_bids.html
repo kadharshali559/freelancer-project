@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}View Project Bids - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container animate-fade-in">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{% url 'client_dashboard' %}" class="btn btn-outline-custom btn-sm">
+            <i class="bi bi-arrow-left"></i> Dashboard
+        </a>
+        <div>
+            <h1 class="text-white font-weight-bold mb-1">Bids for "{{ project.title }}"</h1>
+            <p class="text-secondary mb-0">Project Budget: <strong>₹{{ project.budget }}</strong> | Deadline: <strong>{{ project.deadline }}</strong></p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Project Summary Card -->
+        <div class="col-lg-4 mb-4">
+            <div class="glass-panel p-4 border border-secondary">
+                <h4 class="text-white mb-3 font-weight-bold">Project Details</h4>
+                <p class="text-secondary" style="font-size: 0.95rem;">{{ project.description }}</p>
+                <hr class="border-secondary my-3">
+                <div class="mb-2">
+                    <span class="text-secondary small">REQUIRED SKILLS</span>
+                    <div class="d-flex flex-wrap gap-1 mt-1">
+                        {% for skill in skills_list %}
+                            <span class="badge bg-secondary text-white rounded">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bids Listing -->
+        <div class="col-lg-8">
+            <h3 class="text-white mb-3">Freelancer Proposals ({{ bids|length }})</h3>
+            
+            {% if bids %}
+                <div class="row g-3">
+                    {% for bid in bids %}
+                        <div class="col-12">
+                            <div class="glass-card p-4 border border-secondary">
+                                <div class="row align-items-center justify-content-between">
+                                    <div class="col-md-8">
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <span class="fs-4 text-white font-weight-bold">{{ bid.freelancer_name }}</span>
+                                            <span class="badge badge-custom badge-freelancer">Freelancer</span>
+                                        </div>
+                                        <h5 class="text-secondary mb-3">Bid Amount: <span class="text-white font-weight-bold">₹{{ bid.amount }}</span></h5>
+                                        <p class="text-secondary mb-0" style="white-space: pre-wrap;">{{ bid.proposal }}</p>
+                                    </div>
+                                    <div class="col-md-auto text-md-end mt-3 mt-md-0">
+                                        <form action="{% url 'accept_bid' bid.id %}" method="POST">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-primary-custom px-4 py-2 font-weight-bold">
+                                                <i class="bi bi-person-check-fill me-2"></i> Hire Freelancer
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="glass-panel p-5 border border-secondary text-center">
+                    <div class="fs-1 text-secondary mb-3"><i class="bi bi-send-x-fill"></i></div>
+                    <h5 class="text-white">No bids received yet</h5>
+                    <p class="text-secondary mb-0">Freelancers will see your project in the listings and start bidding soon.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

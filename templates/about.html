@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="container py-5 animate-fade-in">
+    <div class="glass-panel p-5 border border-secondary">
+        <h1 class="display-4 text-white mb-4 font-weight-bold">About FreelanceHub</h1>
+        <p class="lead text-secondary">
+            FreelanceHub is a secure and transparent platform designed to connect talent with opportunity. Our platform is built using modern technologies to ensure reliability, security, and a top-tier user experience.
+        </p>
+        <hr class="border-secondary my-4">
+        
+        <h3 class="text-white mb-3">Key Features</h3>
+        <div class="row g-4 mt-1">
+            <div class="col-md-6">
+                <div class="d-flex align-items-start gap-3">
+                    <div class="fs-3 text-primary"><i class="bi bi-people-fill"></i></div>
+                    <div>
+                        <h5 class="text-white mb-1">Dual-Role Marketplace</h5>
+                        <p class="text-secondary">Tailored dashboards for both Clients and Freelancers to track their tasks, proposals, and earnings.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex align-items-start gap-3">
+                    <div class="fs-3 text-secondary"><i class="bi bi-calendar3"></i></div>
+                    <div>
+                        <h5 class="text-white mb-1">Milestone-Based Execution</h5>
+                        <p class="text-secondary">Large projects can be broken down into multiple phases with dedicated budgets, ensuring structured delivery.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex align-items-start gap-3">
+                    <div class="fs-3 text-success"><i class="bi bi-wallet2"></i></div>
+                    <div>
+                        <h5 class="text-white mb-1">Secure Payout Tracker</h5>
+                        <p class="text-secondary">Robust tracking of funds from Pending state to Release and Completion, guaranteeing transparency.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex align-items-start gap-3">
+                    <div class="fs-3 text-danger"><i class="bi bi-database-fill-check"></i></div>
+                    <div>
+                        <h5 class="text-white mb-1">MongoDB-backed Speed</h5>
+                        <p class="text-secondary">Leverages schemaless MongoDB collections to store bids, payments, and projects instantly and dynamically.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
