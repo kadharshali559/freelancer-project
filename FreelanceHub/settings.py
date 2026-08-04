@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +21,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-!tn_(#y(xvo(vbqc8c5@@m##x5x54#^dzo+15ju)@vp9!9el-('
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-!tn_(#y(xvo(vbqc8c5@@m##x5x54#^dzo+15ju)@vp9!9el-(')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '*').split(',')
 
 
 # Application definition
@@ -42,6 +43,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -83,8 +85,8 @@ DATABASES = {
 # MongoDB Configuration
 MONGODB_DATABASES = {
     'default': {
-        'URI': 'mongodb://localhost:27017/',
-        'NAME': 'freelancehub_db'
+        'URI': os.environ.get('MONGODB_URI', 'mongodb://localhost:27017/'),
+        'NAME': os.environ.get('MONGODB_NAME', 'freelancehub_db')
     }
 }
 
@@ -126,6 +128,20 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# WhiteNoise storage configuration
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
+# Cookie-based session storage for stateless deployment
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
